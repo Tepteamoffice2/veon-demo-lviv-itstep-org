@@ -1,0 +1,118 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { phones, channels, routes } from "../data/site";
+---
+<section id="consult" class="consult on-blue" aria-labelledby="consult-title">
+  <div class="container consult__inner">
+    <div class="consult__text">
+      <h2 id="consult-title">Не знаєте, що обрати? Підкажемо напрям — для вас або дитини</h2>
+      <p class="consult__lead">Зателефонуйте або напишіть у приймальну комісію: розкажіть, для кого шукаєте, і ми порадимо програму.</p>
+      <ul class="channels">
+        <li>
+          <a class="btn btn--accent btn--lg channels__call" href={phones.main.href}>
+            <Icon name="phone" size={22} /><span class="num">{phones.main.label}</span>
+          </a>
+        </li>
+        <li><a class="channel" href={channels.bot} rel="noopener"><Icon name="telegram" /><span>Telegram-бот приймальної комісії</span></a></li>
+        <li><a class="channel" href={channels.viber}><Icon name="viber" /><span>Viber <span class="num">{channels.messengerLabel}</span></span></a></li>
+        <li><a class="channel" href={channels.telegramNaukova} rel="noopener"><Icon name="telegram" /><span>Telegram <span class="num">{channels.messengerLabel}</span></span></a></li>
+      </ul>
+    </div>
+
+    <form class="cform" aria-labelledby="cform-title" novalidate>
+      <p id="cform-title" class="cform__title">Онлайн-заявка</p>
+      <div class="field">
+        <label for="cf-name">Ім'я</label>
+        <input id="cf-name" name="name" type="text" autocomplete="given-name" />
+      </div>
+      <div class="field">
+        <label for="cf-phone">Телефон</label>
+        <input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380" aria-describedby="cf-phone-hint" />
+        <p id="cf-phone-hint" class="field__hint">Формат +380…</p>
+      </div>
+      <div class="field">
+        <label for="cf-for">Для кого шукаєте</label>
+        <select id="cf-for" name="for">
+          {routes.map((r) => <option>{r.label} ({r.age})</option>)}
+        </select>
+      </div>
+      <div class="cform__submit">
+        <FutureLink note="Онлайн-заявка з'явиться в повній версії сайту" class="btn cform__btn">Надіслати заявку</FutureLink>
+        <p class="cform__note">Онлайн-заявка з'явиться в повній версії сайту. Зараз найшвидше — зателефонувати або написати в Telegram.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .consult { margin-top: var(--block-gap); background: var(--color-primary); color: var(--color-on-primary); }
+  .consult__inner { display: grid; gap: var(--s-6); padding-block: var(--s-6); }
+  .consult__text { display: grid; gap: var(--s-3); align-content: start; }
+  .consult__lead { font-size: 1.125rem; max-width: 34rem; }
+
+  .channels { list-style: none; display: grid; gap: var(--s-1); margin-top: var(--s-2); }
+  .channels__call { font-size: 1.25rem; margin-bottom: var(--s-1); }
+  .channel {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    min-height: 48px;
+    font-weight: 600;
+    font-size: 1.0625rem;
+    color: var(--color-on-primary);
+    text-decoration: underline;
+    text-decoration-thickness: var(--rule);
+    text-underline-offset: 0.3em;
+    text-decoration-color: var(--color-surface-2);
+  }
+  .channel:hover { text-decoration-color: var(--color-on-primary); }
+  .channel :global(.icon) { flex: none; }
+
+  .cform {
+    display: grid;
+    gap: var(--s-3);
+    align-content: start;
+    padding: var(--s-4) var(--s-3);
+    background: var(--color-bg);
+    color: var(--color-text);
+    border-top: var(--rule) solid var(--color-text);
+  }
+  .cform__title { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; line-height: 1.2; }
+  .field { display: grid; gap: var(--s-1); }
+  .field label { font-weight: 600; font-size: var(--fs-meta); }
+  .field input, .field select {
+    width: 100%;
+    min-height: 56px;
+    padding: 0 var(--s-2);
+    font: inherit;
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: var(--rule) solid var(--color-text-muted);
+    border-radius: var(--radius);
+    transition: border-color var(--dur-fast) var(--ease-out);
+  }
+  .field input:hover, .field select:hover { border-color: var(--color-text); }
+  .field input:focus-visible, .field select:focus-visible { outline: 3px solid var(--color-text); outline-offset: 2px; border-color: var(--color-text); }
+  .field input:disabled, .field select:disabled { background: var(--color-surface); border-style: dashed; color: var(--color-text-muted); cursor: not-allowed; }
+  .field__hint { font-size: var(--fs-small); color: var(--color-text-muted); }
+
+  .cform__submit { display: grid; gap: var(--s-2); margin-top: var(--s-1); }
+  .cform :global(.cform__btn) {
+    min-height: 56px;
+    width: 100%;
+    color: var(--color-text-muted);
+    background: var(--color-surface);
+    border: var(--rule) dashed var(--color-text-muted);
+    text-decoration: none;
+    cursor: not-allowed;
+  }
+  .cform :global(.cform__btn:focus-visible) { outline: 3px solid var(--color-text); outline-offset: 2px; }
+  .cform__note { font-size: var(--fs-small); color: var(--color-text-muted); }
+
+  @media (min-width: 1024px) {
+    .consult__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); padding-block: var(--s-7); }
+    .consult__text { grid-column: 1 / span 6; }
+    .cform { grid-column: 8 / -1; padding: var(--s-4); }
+  }
+</style>

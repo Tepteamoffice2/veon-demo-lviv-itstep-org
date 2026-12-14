@@ -1,0 +1,81 @@
+---
+import BlockHead from "./BlockHead.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { phones } from "../data/site";
+
+const doors = [
+  {
+    name: "ITSTEP SCHOOL",
+    facts: ["5–11 клас", "офлайн", "Замарстинівська, 83а"],
+    text: "Приватний заклад загальної середньої освіти.",
+    link: "Сайт школи",
+    note: "Сайт школи — у повній версії",
+  },
+  {
+    name: "Unicorn School",
+    facts: ["3–11 клас", "онлайн"],
+    text: "Загальноосвітня онлайн-школа.",
+    link: "Сайт школи",
+    note: "Сайт школи — у повній версії",
+  },
+  {
+    name: "ІТ СТЕП Університет",
+    facts: ["бакалаврат", "магістратура", "Замарстинівська, 83а"],
+    text: "Бакалаврат: «Комп'ютерні науки», «Маркетинг». Магістратура: «Прикладні комп'ютерні науки».",
+    link: "Сайт університету",
+    note: "Сайт університету — у повній версії",
+  },
+];
+---
+<section id="formal" class="block formal" aria-labelledby="formal-title">
+  <div class="container">
+    <BlockHead id="formal-title" title="Школа та університет STEP" shift={2}>
+      <p class="lead">Освітній холдинг STEP: курси, школа й університет — одна команда у Львові.</p>
+    </BlockHead>
+
+    <ul class="doors" data-rec="U-R009">
+      {doors.map((d) => (
+        <li class="door">
+          <h3 class="door__name">{d.name}</h3>
+          <ul class="meta door__meta">
+            {d.facts.map((f) => <li>{f}</li>)}
+          </ul>
+          <p class="door__text">{d.text}</p>
+          <p class="door__site">
+            <span class="door__tag">окремий сайт</span>
+            <FutureLink note={d.note}>{d.link}</FutureLink>
+          </p>
+        </li>
+      ))}
+    </ul>
+
+    <p class="formal__call">
+      <span class="muted">Вступ і документи — у приймальній комісії:</span>
+      <a class="tlink num" href={phones.main.href}><Icon name="phone" size={20} /><span>{phones.main.label}</span></a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .doors { list-style: none; display: grid; margin-top: var(--s-6); border-top: var(--rule) solid var(--color-text); }
+  .door { display: grid; gap: var(--s-2); align-content: start; padding-block: var(--s-4); }
+  .door + .door { border-top: 1px solid var(--color-surface-2); }
+  .door__name { font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem); line-height: 1.1; }
+  .door__meta { color: var(--color-primary-strong); }
+  .door__text { color: var(--color-text-muted); max-width: 32rem; }
+  .door__site { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-2); margin-top: var(--s-1); font-weight: 600; }
+  .door__tag { font-size: var(--fs-small); font-weight: 600; margin-right: var(--s-1); color: var(--color-text-muted); }
+  .formal__call { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-2); margin-top: var(--s-4); }
+
+  @media (min-width: 768px) {
+    .doors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .door { padding: var(--s-4) var(--s-3) var(--s-2); }
+    .door:first-child { padding-left: 0; }
+    .door + .door { border-top: 0; border-left: 1px solid var(--color-surface-2); }
+  }
+  @media (min-width: 1024px) {
+    .doors, .formal__call { margin-left: calc((100% + var(--col-gap)) / 6); }
+    .door { padding-inline: var(--s-4); }
+  }
+</style>

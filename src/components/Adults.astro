@@ -1,0 +1,100 @@
+---
+import BlockHead from "./BlockHead.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { professions, courses, phones, channels } from "../data/site";
+const soon = "Сторінка програми в розробці";
+---
+<section id="adults" class="block adults" aria-labelledby="adults-title">
+  <div class="container">
+    <BlockHead id="adults-title" title="Дорослим: професії та IT-курси" age="18+" shift={0}>
+      <p class="lead">Професія — 1,5–2 роки навчання з нуля. Курс — від 4 місяців до року. Онлайн або офлайн у Львові.</p>
+    </BlockHead>
+
+    <div class="adults__body">
+      <div class="adults__group">
+        <p class="group-title">Професії</p>
+        <ul class="prof" data-rec="U-R006">
+          {professions.map((p) => (
+            <li class="prof__row">
+              <h3 class="prof__name"><FutureLink note={soon}>{p.name}</FutureLink></h3>
+              <ul class="meta prof__meta">
+                <li>{p.terms}</li>
+                <li class="num">{p.years}</li>
+                <li>онлайн / офлайн</li>
+                <li>з 18 років</li>
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="adults__group">
+        <p class="group-title">Курси <span class="muted">онлайн або офлайн, переважно з 15 років</span></p>
+        <ul class="courses">
+          {courses.map((c) => (
+            <li class="courses__row">
+              <FutureLink note={soon} class="courses__name">{c.name}</FutureLink>
+              <span class="courses__time num">{c.time}{c.note && <span class="muted">, {c.note}</span>}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <ul class="adults__more">
+        <li><FutureLink note="Розділ у розробці">Буткемпи IT STEP</FutureLink> <span class="muted">14 тижнів, онлайн / офлайн</span></li>
+        <li><FutureLink note="Розділ у розробці">Індивідуальне навчання</FutureLink></li>
+        <li><FutureLink note="Розділ у розробці">Навчання для компаній</FutureLink></li>
+      </ul>
+
+      <div class="cta-row">
+        <p class="cta-row__note" data-rec="U-R007">Вартість і розклад розповімо на консультації.</p>
+        <div class="cta-row__actions">
+          <a class="btn btn--accent btn--lg" href={phones.main.href}><Icon name="phone" size={22} /><span>Підібрати професію</span></a>
+          <a class="tlink" href={channels.bot} rel="noopener"><Icon name="telegram" size={22} /><span>Запитати в Telegram</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .adults__body { display: grid; gap: var(--s-6); margin-top: var(--s-6); }
+  .adults__group { display: grid; gap: var(--s-3); }
+  .group-title { font-weight: 600; font-size: 1.125rem; display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-2); align-items: baseline; }
+  .group-title .muted { font-weight: 400; font-size: var(--fs-small); }
+
+  .prof { list-style: none; border-bottom: var(--rule) solid var(--color-text); }
+  .prof__row { display: grid; gap: var(--s-2); padding-block: var(--s-3); border-top: var(--rule) solid var(--color-text); }
+  .prof__name { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.5rem); line-height: 1.1; letter-spacing: -0.02em; }
+  .prof__name :global(.future-link) { color: var(--color-text); text-decoration-color: var(--color-surface-2); text-decoration-thickness: var(--rule); }
+  .prof__meta { color: var(--color-text); font-size: 1.0625rem; }
+
+  .courses { list-style: none; display: grid; column-gap: var(--s-5); }
+  .courses__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s-2);
+    padding-block: 12px;
+    border-bottom: 1px solid var(--color-surface-2);
+  }
+  .courses__row :global(.courses__name) { color: var(--color-text); font-weight: 600; text-decoration-color: var(--color-surface-2); }
+  .courses__time { flex: none; font-weight: 600; color: var(--color-primary-strong); text-align: right; }
+  .courses__time .muted { font-weight: 400; }
+
+  .adults__more { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-weight: 600; }
+  .adults__more li { display: flex; flex-wrap: wrap; gap: var(--s-1); align-items: baseline; }
+  .adults__more .muted { font-weight: 400; font-size: var(--fs-small); }
+  .adults__more :global(.future-link) { color: var(--color-text); }
+
+  @media (min-width: 768px) {
+    .courses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .adults__body { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); row-gap: var(--s-6); }
+    .adults__body > * { grid-column: 1 / -1; }
+    .prof__row { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: baseline; column-gap: var(--col-gap); padding-block: var(--s-4); }
+    .prof__meta { justify-content: flex-end; }
+  }
+</style>

@@ -1,0 +1,33 @@
+// Adds .is-visible to [data-reveal] elements when they enter the viewport.
+// Content stays visible without JS and with prefers-reduced-motion.
+const items = document.querySelectorAll<HTMLElement>("[data-reveal]");
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (reduce || !("IntersectionObserver" in window)) {
+  items.forEach((el) => el.classList.add("is-visible"));
+} else {
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        e.target.classList.add("is-visible");
+        io.unobserve(e.target);
+      }
+    }
+  }, { rootMargin: "0px 0px -10% 0px", threshold: 0.12 });
+  items.forEach((el) => io.observe(el));
+}
+
+// Age-scale bars grow from their left point once their scale enters the screen.
+const bars = document.querySelectorAll<HTMLElement>("[data-grow]");
+if (reduce || !("IntersectionObserver" in window)) {
+  bars.forEach((el) => el.classList.add("is-visible"));
+} else {
+  const io2 = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll(".scale__bar").forEach((b) => b.classList.add("is-visible"));
+        io2.unobserve(e.target);
+      }
+    }
+  }, { threshold: 0.3 });
+  bars.forEach((el) => io2.observe(el));
+}

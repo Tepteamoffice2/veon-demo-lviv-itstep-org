@@ -1,0 +1,64 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Adults from "../components/Adults.astro";
+import Kids from "../components/Kids.astro";
+import Camps from "../components/Camps.astro";
+import Formal from "../components/Formal.astro";
+import Approach from "../components/Approach.astro";
+import Consult from "../components/Consult.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import { locations, phones, channels } from "../data/site";
+
+const title = "IT-курси у Львові для дітей і дорослих — Академія ITSTEP";
+const description = "Професії та IT-курси для дорослих, Мала Комп'ютерна Академія 7–14, підлітки 14–18, табори, школа й університет у Львові. Онлайн і офлайн. (073) 797-88-32";
+
+// SEO-R004: EducationalOrganization with both Lviv addresses; no prices, no reviews.
+const address = (street: string) => ({ "@type": "PostalAddress", streetAddress: street, addressLocality: "Львів", addressCountry: "UA" });
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: "IT STEP Academy Львів",
+  alternateName: "Академія ITSTEP, Львів",
+  foundingDate: "1999",
+  telephone: phones.main.href.replace("tel:", ""),
+  email: channels.email,
+  address: [address("вул. Замарстинівська, 83а"), address("вул. Наукова, 2б")],
+  location: [
+    {
+      "@type": "Place",
+      name: `IT STEP Academy, ${locations[0].street}`,
+      address: address("вул. Замарстинівська, 83а"),
+      telephone: phones.zamarstynivska.href.replace("tel:", ""),
+      openingHoursSpecification: [
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "19:00" },
+        { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "15:00" },
+      ],
+    },
+    {
+      "@type": "Place",
+      name: `IT STEP Academy, ${locations[1].street}`,
+      address: address("вул. Наукова, 2б"),
+      telephone: phones.naukova.href.replace("tel:", ""),
+    },
+  ],
+  sameAs: [channels.facebook, channels.youtube],
+};
+---
+<Base lang="uk" title={title} description={description} rec="P-R001,P-R002,U-R004,SEO-R002">
+  <script slot="head" type="application/ld+json" data-rec="SEO-R004,S-R011" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero />
+  <Adults />
+  <Kids />
+  <Camps />
+  <Formal />
+  <Approach />
+  <Consult />
+  <Contacts />
+  <Footer slot="footer" />
+  <CallBar slot="footer" />
+</Base>

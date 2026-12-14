@@ -1,0 +1,45 @@
+---
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { channels } from "../data/site";
+const pages = ["Заходи", "Блог", "Про Академію", "Політика конфіденційності"];
+---
+<footer class="footer">
+  <div class="container footer__inner">
+    <a class="footer__logo" href="#top" aria-label="IT STEP Academy Львів, на початок сторінки"><Logo size={40} /></a>
+    <ul class="footer__pages">
+      {pages.map((p) => <li><FutureLink note="Розділ у розробці">{p}</FutureLink></li>)}
+    </ul>
+    <ul class="footer__social" data-rec="U-R008,S-R010,S-M-R007">
+      <li><a class="footer__soc" href={channels.facebook} rel="noopener"><Icon name="facebook" size={22} /><span>Facebook</span></a></li>
+      <li><a class="footer__soc" href={channels.youtube} rel="noopener"><Icon name="youtube" size={22} /><span>YouTube</span></a></li>
+    </ul>
+    <p class="footer__copy muted">© 1999–2026 Академія ITSTEP</p>
+  </div>
+</footer>
+
+<style>
+  .footer { margin-top: var(--block-gap); border-top: 1px solid var(--color-surface-2); }
+  .footer__inner { display: grid; gap: var(--s-3); padding-block: var(--s-5); align-items: center; }
+  .footer__logo { justify-self: start; }
+  .footer__pages, .footer__social { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); }
+  .footer__pages :global(.future-link) { min-height: 44px; font-size: var(--fs-small); }
+  .footer__soc {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-1);
+    min-height: 44px;
+    font-weight: 600;
+    font-size: var(--fs-small);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .footer__soc:hover { color: var(--color-primary-strong); text-decoration: underline; text-underline-offset: 0.3em; }
+  .footer__copy { font-size: var(--fs-small); }
+
+  @media (min-width: 1024px) {
+    .footer__inner { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--s-5); }
+    .footer__copy { grid-column: 2 / -1; }
+  }
+</style>

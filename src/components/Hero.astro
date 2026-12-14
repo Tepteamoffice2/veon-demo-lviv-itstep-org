@@ -1,0 +1,211 @@
+---
+import Icon from "./Icon.astro";
+import { routes, phones, channels } from "../data/site";
+---
+<section id="hero" class="hero" data-rec="U-R001,S-G-R006,S-M-R005" aria-labelledby="hero-title">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <h1 id="hero-title" class="hero__title" data-rec="SEO-R001,P-R003">
+        <span class="hero__line hero__line--1">IT-освіта у Львові:</span>
+        <span class="hero__line hero__line--2">від 7 років</span>
+        <span class="hero__line hero__line--3">до нової професії</span>
+      </h1>
+      <p class="hero__sub">
+        <span class="hero__sub-wide">Курси, професії, табори, школа та університет — онлайн і офлайн, на Замарстинівській, 83а та Науковій, 2б.</span>
+        <span class="hero__sub-narrow">Курси, професії, табори, школа й університет. Онлайн і офлайн.</span>
+      </p>
+      <div class="hero__actions" data-hero-cta>
+        <a class="btn btn--accent btn--lg hero__call" href={phones.main.href}>
+          <Icon name="phone" size={22} />
+          <span>Подзвонити <span class="num hero__call-num">{phones.main.label}</span></span>
+        </a>
+        <a class="tlink hero__tg" href={channels.bot} rel="noopener">
+          <Icon name="telegram" size={22} />
+          <span>Написати в Telegram</span>
+        </a>
+      </div>
+      <p class="hero__since muted">Навчаємо з 1999 року</p>
+    </div>
+
+    <nav class="stairs" aria-labelledby="stairs-title">
+      <p id="stairs-title" class="stairs__title">Для кого шукаєте?</p>
+      <ol class="stairs__list">
+        {routes.map((r, i) => {
+          const words = r.label.split(" ");
+          const last = words.pop();
+          return (
+            <li class={`stairs__item stairs__item--${i + 1}`} style={`--i:${i}`}>
+              <a class="stair" href={r.href}>
+                <span class="stair__age num">{r.age}</span>
+                <span class="stair__label">{words.length > 0 && `${words.join(" ")} `}<span class="stair__last">{last}<Icon name="arrow" size={22} class="stair__arrow stair__arrow--inline" /></span></span>
+                <Icon name="arrow" size={24} class="stair__arrow stair__arrow--side" />
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; }
+  .hero__inner {
+    display: grid;
+    gap: var(--s-3);
+    padding-block: var(--s-3) var(--s-5);
+  }
+
+  /* H1: never animated (LCP) */
+  .hero__title {
+    font-weight: 800;
+    font-size: var(--fs-h1);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    text-wrap: initial;
+  }
+  .hero__line { display: inline; }
+  .hero__line + .hero__line::before { content: " "; }
+
+  .hero__sub { margin-top: var(--s-2); font-size: 1rem; line-height: 1.45; color: var(--color-text-muted); max-width: 34rem; }
+  .hero__sub-wide { display: none; }
+
+  .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-3); margin-top: var(--s-3); }
+  .hero__call { width: 100%; white-space: nowrap; }
+  .hero__call-num { display: none; }
+  .hero__since { display: none; font-size: var(--fs-small); margin-top: var(--s-2); }
+
+  /* ---------- 390: H1 → subline → staircase rows → call (display: contents re-orders the copy) ---------- */
+  .hero__copy { display: contents; }
+  .hero__title { order: 1; }
+  .hero__sub { order: 2; margin-top: 0; }
+  .stairs { order: 3; margin-top: var(--s-1); }
+  .hero__actions { order: 4; margin-top: 0; }
+  .hero__since { order: 5; }
+
+  .stairs__title { font-weight: 600; font-size: var(--fs-meta); margin-bottom: var(--s-1); }
+  .stairs__list { list-style: none; display: grid; gap: 4px; }
+  .stairs__item { --w: 56%; --min: 200px; }
+  .stairs__item--2 { --w: 67%; --min: 220px; }
+  .stairs__item--3 { --w: 78%; --min: 240px; }
+  .stairs__item--4 { --w: 89%; --min: 260px; }
+  .stairs__item--5 { --w: 100%; --min: 100%; }
+
+  .stair {
+    --bg: var(--step-1);
+    --fg: var(--color-text);
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--s-1);
+    width: min(100%, max(var(--w), var(--min)));
+    min-height: 60px;
+    padding: var(--s-1) 12px;
+    background: var(--bg);
+    color: var(--fg);
+    text-decoration: none;
+    border-top: var(--rule) solid var(--color-text);
+    transform-origin: left center;
+    transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+  }
+  .stairs__item--2 .stair { --bg: var(--step-2); }
+  .stairs__item--3 .stair { --bg: var(--step-3); --fg: var(--color-on-primary); border-top-color: var(--color-on-primary); }
+  .stairs__item--4 .stair { --bg: var(--step-4); --fg: var(--color-on-primary); border-top-color: var(--color-on-primary); }
+  .stairs__item--5 .stair { --bg: var(--step-5); --fg: var(--color-on-primary); border-top-color: var(--color-on-primary); }
+  .stairs__item--3 .stair:focus-visible,
+  .stairs__item--4 .stair:focus-visible { outline-color: var(--color-on-primary); }
+  .stairs__item--5 .stair:focus-visible { outline-color: var(--color-accent); }
+
+  .stair__age { grid-column: 1; font-family: var(--font-display); font-weight: 800; font-size: 1.375rem; line-height: 1; letter-spacing: -0.01em; }
+  .stair__label { grid-column: 1; font-weight: 600; font-size: 0.9375rem; line-height: 1.2; margin-top: 2px; }
+  .stair :global(.stair__arrow) { grid-column: 2; grid-row: 1 / span 2; flex: none; transition: transform var(--dur-fast) var(--ease-out); }
+  .stair:hover :global(.stair__arrow), .stair:focus-visible :global(.stair__arrow) { transform: translateX(4px); }
+  .stair:active { transform: scale(0.98); }
+  .stair__last { white-space: nowrap; }
+  .stair :global(.stair__arrow--inline) { display: none; }
+
+  /* entrance, 390: rows open from the left edge */
+  @keyframes stair-row { from { opacity: 0; transform: scaleX(0.92); } to { opacity: 1; transform: none; } }
+  .stair { animation: stair-row 360ms var(--ease-out) both; animation-delay: calc(var(--i) * 40ms + 80ms); }
+
+  @media (min-width: 600px) {
+    .hero__call { width: auto; }
+    .hero__call-num { display: inline; }
+    .hero__sub-wide { display: inline; }
+    .hero__sub-narrow { display: none; }
+    .hero__since { display: block; }
+    .hero__sub { font-size: 1.125rem; }
+  }
+
+  /* ---------- 1024+: H1 steps down, the routes become a real staircase ---------- */
+  @media (min-width: 1024px) {
+    .hero__inner {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--col-gap);
+      row-gap: 0;
+      min-height: clamp(660px, calc(100svh - var(--header-h)), 760px);
+      padding-block: var(--s-5) 0;
+      grid-template-rows: 1fr;
+    }
+    .hero__copy { display: block; }
+    .hero__title, .hero__sub, .stairs, .hero__actions, .hero__since { order: 0; }
+    .hero__copy { grid-column: 1 / -1; grid-row: 1; align-self: start; position: relative; z-index: 1; }
+    .hero__title { line-height: 0.95; }
+    .hero__line { display: block; }
+    .hero__line + .hero__line::before { content: none; }
+    .hero__line--2 { padding-left: calc((100% + var(--col-gap)) / 12); }
+    .hero__line--3 { padding-left: calc((100% + var(--col-gap)) / 6); }
+    .hero__sub { margin-top: var(--s-4); font-size: 1.25rem; line-height: 1.5; max-width: calc((100% + var(--col-gap)) * 5 / 12); }
+    .hero__actions { margin-top: var(--s-4); }
+
+    .stairs { grid-column: 1 / -1; grid-row: 1; align-self: end; position: relative; }
+    .stairs__title { position: absolute; left: 0; bottom: calc(120px + var(--s-2)); margin: 0; }
+    .stairs__list {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      align-items: end;
+      gap: 0;
+    }
+    .stairs__item { --h: 120px; }
+    .stairs__item--2 { --h: 180px; }
+    .stairs__item--3 { --h: 240px; }
+    .stairs__item--4 { --h: 300px; }
+    .stairs__item--5 { --h: 360px; }
+    .stair {
+      width: 100%;
+      height: calc(var(--h) * var(--k, 1));
+      display: flex;
+      flex-flow: row wrap;
+      align-items: center;
+      align-content: flex-start;
+      gap: var(--s-1);
+      padding: var(--s-2) var(--s-3);
+      animation: none;
+    }
+    .stair__age { flex: 0 0 100%; font-weight: 800; font-size: clamp(2.25rem, 0.6rem + 2.9vw, 3.5rem); letter-spacing: -0.03em; white-space: nowrap; }
+    .stair__label { font-size: 1.125rem; margin: 0; }
+    .stair :global(.stair__arrow--side) { display: none; }
+    .stair :global(.stair__arrow--inline) { display: inline-block; vertical-align: -0.3em; margin-left: var(--s-1); }
+    .stair:hover, .stair:focus-visible { transform: translateY(-6px); }
+    .stair:active { transform: translateY(-6px) scale(0.99); }
+    .stair:focus-visible { outline-offset: -5px; }
+
+    /* entrance: the staircase rises, one step after another */
+    @keyframes stair-rise { from { opacity: 0; transform: translateY(40px); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); } }
+    .stairs__item { animation: stair-rise 520ms var(--ease-out) both; animation-delay: calc(var(--i) * 60ms); }
+  }
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .stairs { --k: 0.95; }
+    .stairs__title { bottom: calc(114px + var(--s-2)); }
+    .stair { padding: 12px var(--s-2); }
+    .stair__label { font-size: 1rem; }
+    .hero__actions { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stair, .stairs__item { animation: none; }
+    .stair:hover, .stair:focus-visible, .stair:active { transform: none; }
+    .stair:hover { border-top-color: var(--color-accent); }
+    .stair:hover :global(.stair__arrow), .stair:focus-visible :global(.stair__arrow) { transform: none; }
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+// Trust in the category's own form: only the client's statements, no network figures (U-R005).
+---
+<section id="approach" class="approach on-dark" aria-labelledby="approach-title" data-rec="U-R005">
+  <div class="container approach__inner">
+    <h2 id="approach-title" class="approach__title">Як навчає Академія</h2>
+    <p class="approach__since num">з 1999 року</p>
+    <ul class="approach__list">
+      <li>Авторизований навчальний центр Microsoft, Cisco, Autodesk.</li>
+      <li>Онлайн і офлайн: обирайте формат, зручний вам або дитині.</li>
+      <li>Практичні заняття з викладачами-практиками — так навчає Академія.</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .approach { margin-top: var(--block-gap); background: var(--color-dark); color: var(--color-on-primary); }
+  .approach__inner { display: grid; gap: var(--s-3); padding-block: var(--s-6); }
+  .approach__title { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+  .approach__since {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(3.5rem, 1.8rem + 5.6vw, 6.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--color-surface-2);
+  }
+  .approach__list { list-style: none; display: grid; gap: var(--s-2); }
+  .approach__list li { padding-top: var(--s-2); border-top: 1px solid var(--color-primary-strong); font-size: 1.0625rem; line-height: 1.5; }
+
+  @media (min-width: 1024px) {
+    .approach__inner {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--col-gap);
+      align-items: end;
+      padding-block: var(--s-7);
+    }
+    .approach__title { grid-column: 1 / span 4; grid-row: 1; align-self: start; }
+    .approach__since { grid-column: 1 / span 8; grid-row: 2; white-space: nowrap; }
+    .approach__list { grid-column: 9 / -1; grid-row: 1 / span 2; align-self: end; }
+  }
+</style>

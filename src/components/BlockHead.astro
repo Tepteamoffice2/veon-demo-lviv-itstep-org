@@ -1,0 +1,49 @@
+---
+// Opening «step» of an audience block: the age set large on a pale riser, then the H2.
+// `shift` moves the block's top rule one column right per block, so the page climbs.
+interface Props { id: string; title: string; age?: string; shift?: 0 | 1 | 2; tone?: "light" | "dark" | "blue"; }
+const { id, title, age, shift = 0, tone = "light" } = Astro.props;
+---
+<div class:list={["bhead", `bhead--${tone}`, { "bhead--age": !!age }]} style={`--shift:${shift}`}>
+  {age && <p class="age-step num bhead__age" aria-hidden="true" data-reveal>{age}</p>}
+  <div class="bhead__text">
+    <h2 id={id}>{title}</h2>
+    <slot />
+  </div>
+</div>
+
+<style>
+  .bhead { display: grid; gap: var(--s-3); position: relative; }
+  .bhead__age { justify-self: start; }
+  .bhead__text { display: grid; gap: var(--s-3); align-content: start; }
+  .bhead--dark .bhead__text, .bhead--blue .bhead__text { color: var(--color-on-primary); }
+
+  @media (max-width: 767px) {
+    .js .bhead__age[data-reveal] { transition-duration: 400ms; }
+  }
+
+  @media (min-width: 1024px) {
+    .bhead {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--col-gap);
+      align-items: start;
+    }
+    .bhead::before {
+      content: "";
+      grid-row: 1;
+      grid-column: calc(var(--shift) + 1) / -1;
+      height: var(--rule);
+      background: var(--color-text);
+      align-self: start;
+    }
+    .bhead--dark::before, .bhead--blue::before { background: var(--color-on-primary); }
+    .bhead__age {
+      grid-row: 1;
+      grid-column: calc(var(--shift) + 1) / span 5;
+      border-top: 0;
+      margin-top: var(--rule);
+    }
+    .bhead__text { grid-row: 1; grid-column: calc(var(--shift) + 6) / -1; padding-top: var(--s-4); }
+    .bhead:not(.bhead--age) .bhead__text { grid-column: calc(var(--shift) + 1) / span 8; }
+  }
+</style>

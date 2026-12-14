@@ -1,0 +1,133 @@
+---
+import Icon from "./Icon.astro";
+import { locations, phones, channels } from "../data/site";
+---
+<section id="contacts" class="block contacts" aria-labelledby="contacts-title" data-rec="U-R010,S-R012">
+  <div class="container">
+    <div class="contacts__head">
+      <h2 id="contacts-title">Контакти у Львові</h2>
+      <div class="contacts__main">
+        <a class="contacts__phone num" href={phones.main.href}>{phones.main.label}</a>
+        <p class="muted">{phones.main.role}</p>
+        <ul class="contacts__links">
+          <li><a class="tlink" href={`mailto:${channels.email}`}><Icon name="mail" size={22} /><span>{channels.email}</span></a></li>
+          <li><a class="tlink" href={channels.bot} rel="noopener"><Icon name="telegram" size={22} /><span>Telegram-бот</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <ul class="locs">
+      {locations.map((l) => (
+        <li class="loc">
+          <h3 class="loc__street">{l.street}</h3>
+          {l.note && <p class="muted">{l.note}</p>}
+          <dl class="loc__facts">
+            <div>
+              <dt>Години роботи</dt>
+              <dd>{l.hours.map((h) => <span class="loc__line num">{h}</span>)}</dd>
+            </div>
+            <div>
+              <dt>{l.phone.role}</dt>
+              <dd><a class="tlink num" href={l.phone.href}>{l.phone.label}</a></dd>
+            </div>
+            {l.id === "naukova" && (
+              <div>
+                <dt>Viber і Telegram</dt>
+                <dd class="loc__msg">
+                  <a class="tlink" href={channels.viber}><Icon name="viber" size={20} /><span>Viber</span></a>
+                  <a class="tlink" href={channels.telegramNaukova} rel="noopener"><Icon name="telegram" size={20} /><span>Telegram</span></a>
+                </dd>
+              </div>
+            )}
+          </dl>
+          <a class="btn btn--outline loc__map" href={l.map} target="_blank" rel="noopener">
+            <Icon name="map" size={20} /><span>Маршрут у Google Maps</span><span class="visually-hidden">(відкриється в новій вкладці)</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <details class="depts">
+      <summary class="depts__toggle">Інші відділи <span class="muted">для студентів Академії</span></summary>
+      <dl class="depts__list">
+        <div>
+          <dt>Навчальна частина</dt>
+          <dd>{phones.study.map((p) => <a class="tlink num" href={p.href}>{p.label}</a>)}</dd>
+        </div>
+        <div>
+          <dt>Бухгалтерія</dt>
+          <dd><a class="tlink num" href={phones.accounting.href}>{phones.accounting.label}</a></dd>
+        </div>
+      </dl>
+    </details>
+  </div>
+</section>
+
+<style>
+  .contacts__head { display: grid; gap: var(--s-4); }
+  .contacts__main { display: grid; gap: var(--s-1); }
+  .contacts__phone {
+    justify-self: start;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2rem, 1.3rem + 2.8vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+    text-decoration: none;
+    border-bottom: var(--rule) solid var(--color-accent);
+  }
+  .contacts__phone:hover { color: var(--color-primary-strong); }
+  .contacts__links { list-style: none; display: flex; flex-wrap: wrap; gap: 0 var(--s-4); }
+
+  .locs { list-style: none; display: grid; margin-top: var(--s-6); border-top: var(--rule) solid var(--color-text); }
+  .loc { display: grid; gap: var(--s-3); align-content: start; padding-block: var(--s-4); }
+  .loc + .loc { border-top: 1px solid var(--color-surface-2); }
+  .loc__street { font-weight: 800; font-size: clamp(2rem, 1.3rem + 2.8vw, 3rem); line-height: 1.05; letter-spacing: -0.02em; }
+  .loc__facts { display: grid; gap: var(--s-2); margin: 0; }
+  .loc__facts dt, .depts dt { font-size: var(--fs-small); color: var(--color-text-muted); }
+  .loc__facts dd, .depts dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s-3); }
+  .loc__line { display: block; width: 100%; font-weight: 600; }
+  .loc__map { justify-self: start; white-space: nowrap; }
+
+  .depts { margin-top: var(--s-4); border-top: 1px solid var(--color-surface-2); border-bottom: 1px solid var(--color-surface-2); }
+  .depts__toggle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-1) var(--s-2);
+    min-height: 56px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  .depts__toggle::-webkit-details-marker { display: none; }
+  .depts__toggle::after {
+    content: "";
+    width: 10px; height: 10px;
+    margin-left: auto;
+    border-right: var(--rule) solid currentColor;
+    border-bottom: var(--rule) solid currentColor;
+    transform: rotate(45deg);
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .depts[open] .depts__toggle::after { transform: rotate(-135deg); }
+  .depts__toggle:hover { color: var(--color-primary-strong); }
+  .depts__toggle .muted { font-weight: 400; font-size: var(--fs-small); }
+  .depts__list { display: grid; gap: var(--s-2); margin: 0; padding-bottom: var(--s-3); }
+
+  @media (min-width: 768px) {
+    .locs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .loc + .loc { border-top: 0; border-left: 1px solid var(--color-surface-2); padding-left: var(--s-4); }
+    .loc:first-child { padding-right: var(--s-4); }
+    .depts__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .contacts__head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); align-items: end; }
+    .contacts__head h2 { grid-column: 1 / span 5; text-wrap: balance; }
+    .contacts__main { grid-column: 7 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .depts__toggle::after { transition: none; }
+  }
+</style>

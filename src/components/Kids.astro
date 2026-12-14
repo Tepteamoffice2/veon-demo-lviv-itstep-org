@@ -1,0 +1,97 @@
+---
+import BlockHead from "./BlockHead.astro";
+import AgeScale from "./AgeScale.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { phones, channels } from "../data/site";
+
+const tracks = [
+  { label: "Мала Комп'ютерна Академія", text: "7–14 років", from: 7, to: 14, tone: 1 as const },
+  { label: "ІТ-освіта для підлітків", text: "14–18 років", from: 14, to: 18, tone: 2 as const },
+];
+---
+<section id="kids" class="block kids" aria-labelledby="kids-title">
+  <div class="container">
+    <BlockHead id="kids-title" title="Дітям 7–14 і підліткам 14–18" age="7–14" shift={1}>
+      <p class="lead">Одна шкала віку: дитина починає в Малій Комп'ютерній Академії і може продовжити в підліткових програмах.</p>
+    </BlockHead>
+
+    <div class="kids__scale">
+      <AgeScale tracks={tracks} />
+    </div>
+
+    <div class="kids__grid">
+      <div class="kids__mka">
+        <h3>Мала Комп'ютерна Академія</h3>
+        <ul class="meta kids__meta" data-rec="U-R006">
+          <li class="num">7–14 років</li>
+          <li class="num">1–8 клас</li>
+          <li>офлайн / онлайн</li>
+          <li class="num" data-rec="U-R007">від 2 800 UAH/міс.</li>
+        </ul>
+        <div class="trial" data-rec="U-R014,S-R013">
+          <p class="trial__title">Пробний урок</p>
+          <ul class="meta trial__meta">
+            <li class="num">1 година</li>
+            <li>щотижня</li>
+          </ul>
+          <a class="btn btn--accent btn--lg trial__btn" href={phones.main.href}><Icon name="phone" size={22} /><span>Записатися на пробний урок</span></a>
+          <a class="tlink" href={channels.bot} rel="noopener"><Icon name="telegram" size={22} /><span>Записатися в Telegram</span></a>
+        </div>
+      </div>
+
+      <div id="teens" class="kids__teens">
+        <h3>Підліткам 14–18</h3>
+        <p class="muted">ІТ-освіта для підлітків: онлайн або офлайн, навчання триває 3 роки.</p>
+        <ul class="teens">
+          <li class="teens__row">
+            <FutureLink note="Сторінка програми в розробці" class="teens__name">Бізнес Академія: цифровий менеджмент і маркетинг з AI</FutureLink>
+          </li>
+          <li class="teens__row">
+            <FutureLink note="Сторінка програми в розробці" class="teens__name">Кібербезпека + AI</FutureLink>
+          </li>
+        </ul>
+        <a class="tlink" href={phones.main.href}><Icon name="phone" size={22} /><span>Порадитися щодо напряму</span></a>
+      </div>
+    </div>
+
+    <p class="clubs">
+      <span class="clubs__lead">Клуби для 5–11 класу:</span> шаховий, робототехніки та програмування, Minecraft-програмування, цифрового дизайну, кіберспорту, English club, підготовка до Cambridge, до 1 і 5 класу, пробне НМТ.
+      <FutureLink note="Розділ у розробці" class="clubs__more">Усі клуби</FutureLink>
+    </p>
+  </div>
+</section>
+
+<style>
+  .kids__scale { margin-top: var(--s-6); }
+  .kids__grid { display: grid; gap: var(--s-6); margin-top: var(--s-6); }
+  .kids__mka, .kids__teens { display: grid; gap: var(--s-3); align-content: start; }
+  .kids__meta { font-size: 1.0625rem; }
+
+  .trial {
+    display: grid;
+    gap: var(--s-2);
+    justify-items: start;
+    margin-top: var(--s-2);
+    padding: var(--s-4) var(--s-3);
+    background: var(--color-surface);
+    border-top: var(--rule) solid var(--color-text);
+  }
+  .trial__title { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 1.5rem + 2vw, 3rem); line-height: 1; letter-spacing: -0.02em; }
+  .trial__meta { font-size: 1.125rem; color: var(--color-primary-strong); }
+  .trial__btn { margin-top: var(--s-2); width: 100%; white-space: nowrap; justify-content: center; padding-inline: var(--s-2); font-size: 1.0625rem; }
+  @media (min-width: 600px) { .trial__btn { width: auto; white-space: nowrap; } }
+
+  .teens { list-style: none; border-bottom: 1px solid var(--color-surface-2); }
+  .teens__row { padding-block: var(--s-2); border-top: 1px solid var(--color-surface-2); }
+  .teens__row :global(.teens__name) { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem); line-height: 1.2; color: var(--color-text); text-decoration-color: var(--color-surface-2); }
+
+  .clubs { margin-top: var(--s-5); padding-top: var(--s-3); border-top: 1px solid var(--color-surface-2); color: var(--color-text-muted); max-width: 64rem; }
+  .clubs__lead { color: var(--color-text); font-weight: 600; }
+  .clubs :global(.clubs__more) { margin-left: var(--s-1); font-weight: 600; color: var(--color-text); }
+
+  @media (min-width: 1024px) {
+    .kids__scale, .kids__grid, .clubs { margin-left: calc((100% + var(--col-gap)) / 12); }
+    .kids__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: calc(var(--col-gap) + (100% + var(--col-gap)) / 11); }
+  }
+</style>

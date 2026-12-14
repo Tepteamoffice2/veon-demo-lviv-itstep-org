@@ -1,0 +1,45 @@
+---
+// Mobile call bar (U-R002): shown by site.ts once the hero call button has scrolled away.
+import Icon from "./Icon.astro";
+import { phones, channels } from "../data/site";
+---
+<div class="callbar" data-callbar data-rec="U-R002" inert>
+  <a class="callbar__btn callbar__btn--call" href={phones.main.href}><Icon name="phone" size={22} /><span>Подзвонити</span></a>
+  <a class="callbar__btn callbar__btn--tg" href={channels.bot} rel="noopener"><Icon name="telegram" size={22} /><span>Telegram</span></a>
+</div>
+
+<style>
+  .callbar { display: none; }
+  @media (max-width: 767px) {
+    :global(.js) .callbar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: 64px;
+      padding-bottom: env(safe-area-inset-bottom);
+      background: var(--color-dark);
+      transform: translateY(100%);
+      transition: transform 200ms var(--ease-out);
+    }
+    :global(.js) .callbar.is-shown { transform: none; transition-duration: 240ms; }
+    :global(.js body) { padding-bottom: 64px; }
+    :global(.menu-open) .callbar { visibility: hidden; }
+  }
+  .callbar__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-1);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .callbar__btn--call { background: var(--color-accent); color: var(--color-accent-ink); }
+  .callbar__btn--tg { color: var(--color-on-primary); }
+  .callbar__btn:focus-visible { outline: 3px solid var(--color-on-primary); outline-offset: -5px; }
+  .callbar__btn--call:focus-visible { outline-color: var(--color-text); }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .callbar { transition: none; }
+  }
+</style>

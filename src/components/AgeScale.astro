@@ -1,0 +1,55 @@
+---
+// One shared age ruler 6 → 18+: ticks and bars positioned by age (concept: «шкала віку»).
+export interface Track { label: string; from: number; to: number; text: string; tone?: 1 | 2 | 3; }
+interface Props { tracks?: Track[]; ticksOnly?: boolean; class?: string; }
+const { tracks = [], ticksOnly = false, class: cls } = Astro.props;
+const MIN = 6;
+const SPAN = 12;
+const ticks = [6, 8, 10, 12, 14, 16, 18];
+const pos = (a: number) => ((a - MIN) / SPAN) * 100;
+---
+<div class:list={["ascale", cls]} data-grow>
+  {!ticksOnly && (
+    <ul class="ascale__tracks">
+      {tracks.map((t, i) => (
+        <li class="ascale__track">
+          <span class="ascale__label"><span class="ascale__name">{t.label}</span> <span class="ascale__text num">{t.text}</span></span>
+          <span class="ascale__rail" aria-hidden="true">
+            <span class={`scale__bar ascale__bar tone-${t.tone ?? 1}`} style={`--l:${pos(t.from)}%;--w:${pos(t.to) - pos(t.from)}%;--reveal-delay:${i * 50}ms`}></span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  )}
+  <div class:list={["ascale__ticks num", { "ascale__ticks--solo": ticksOnly }]} aria-hidden="true">
+    {ticks.map((a) => <span class:list={["ascale__tick", { "ascale__tick--opt": a === 16 }]} style={`--l:${pos(a)}%`} data-age={a === 18 ? "18+" : String(a)}></span>)}
+  </div>
+</div>
+
+<style>
+  .ascale { display: grid; gap: var(--s-2); }
+  .ascale__tracks { list-style: none; display: grid; gap: var(--s-3); }
+  .ascale__track { display: grid; gap: var(--s-1); }
+  .ascale__label { font-weight: 600; font-size: var(--fs-meta); line-height: 1.35; }
+  .ascale__text { color: var(--color-text-muted); }
+  .ascale__rail { position: relative; display: block; height: 16px; background: var(--color-surface); }
+  .ascale__bar { position: absolute; top: 0; bottom: 0; left: var(--l); width: var(--w); height: auto; }
+  .tone-1 { background: var(--color-primary); }
+  .tone-2 { background: var(--color-primary-strong); }
+  .tone-3 { background: var(--color-dark); }
+  .ascale__tick::after { content: attr(data-age); }
+  .ascale__ticks { position: relative; height: 1.5em; font-size: var(--fs-small); color: var(--color-text-muted); border-top: var(--rule) solid var(--color-text); }
+  .ascale__tick { position: absolute; top: 0; left: var(--l); transform: translateX(-50%); padding-top: var(--s-1); }
+  @media (max-width: 599px) { .ascale__tick--opt { display: none; } }
+  .ascale__tick:first-child { transform: none; }
+  .ascale__tick:last-child { transform: translateX(-100%); }
+  .ascale__tick::before { content: ""; position: absolute; top: -2px; left: 50%; width: var(--rule); height: 8px; background: var(--color-text); }
+  .ascale__tick:first-child::before { left: 0; }
+  .ascale__tick:last-child::before { left: auto; right: 0; }
+
+  @media (min-width: 1024px) {
+    .ascale__track { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: center; column-gap: var(--col-gap); }
+    .ascale__ticks:not(.ascale__ticks--solo) { margin-left: calc((100% - var(--col-gap)) / 3 + var(--col-gap)); }
+    .ascale__rail { height: 20px; }
+  }
+</style>

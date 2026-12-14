@@ -1,0 +1,187 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import { phones, channels } from "../data/site";
+
+const nav = [
+  { href: "#adults", label: "Дорослим" },
+  { href: "#kids", label: "Дітям і підліткам" },
+  { href: "#camps", label: "Табори" },
+  { href: "#formal", label: "Школа та університет" },
+  { href: "#contacts", label: "Контакти" },
+];
+---
+<header class="header" data-rec="P-R006">
+  <div class="container header__bar">
+    <a class="header__logo" href="#top" aria-label="IT STEP Academy Львів, на початок сторінки">
+      <Logo size={56} class="header__logo-svg" />
+    </a>
+
+    <nav class="header__nav" aria-label="Головне меню">
+      <ul>
+        {nav.map((n) => <li><a class="header__link" href={n.href} data-nav={n.href.slice(1)}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <a class="header__phone" href={phones.main.href} data-rec="U-R002">
+        <Icon name="phone" size={20} class="header__phone-icon" />
+        <span class="header__phone-text">{phones.main.label}</span>
+        <span class="visually-hidden">, подзвонити в приймальну комісію</span>
+      </a>
+      <a class="btn btn--outline header__consult" href="#consult">Консультація</a>
+
+      <details class="menu" data-menu>
+        <summary class="menu__toggle" aria-label="Меню">
+          <Icon name="menu" class="menu__icon menu__icon--open" />
+          <Icon name="close" class="menu__icon menu__icon--close" />
+        </summary>
+        <div class="menu__sheet">
+          <nav aria-label="Меню розділів">
+            <ul class="menu__list">
+              {nav.map((n) => <li><a class="menu__link" href={n.href}>{n.label}</a></li>)}
+            </ul>
+          </nav>
+          <div class="menu__actions">
+            <a class="btn btn--accent btn--block" href={phones.main.href}>
+              <Icon name="phone" size={22} />
+              <span>Подзвонити</span>
+            </a>
+            <a class="btn btn--on-dark btn--block" href={channels.bot} rel="noopener">
+              <Icon name="telegram" size={22} />
+              <span>Telegram</span>
+            </a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--color-bg);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--dur-fast) var(--ease-out);
+  }
+  :global(.is-scrolled) .header { border-bottom-color: var(--color-surface-2); }
+  .header__bar {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+  }
+  .header__logo { display: block; flex: none; }
+  .header__logo :global(.header__logo-svg) { width: 40px; height: 40px; }
+  .header__logo:focus-visible { outline-color: var(--color-text); outline-offset: 2px; }
+
+  .header__nav { display: none; }
+  .header__nav ul { display: flex; gap: var(--s-4); list-style: none; margin: 0; padding: 0; }
+  .header__link {
+    position: relative;
+    display: block;
+    padding-block: var(--s-1);
+    font-weight: 600;
+    font-size: var(--fs-meta);
+    color: var(--color-text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .header__link::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: var(--rule);
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .header__link:hover::after, .header__link.is-active::after { transform: scaleX(1); }
+  .header__link.is-active { color: var(--color-primary-strong); }
+
+  .header__actions { margin-left: auto; display: flex; align-items: center; gap: var(--s-2); }
+  .header__phone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-1);
+    min-width: 44px;
+    min-height: 44px;
+    color: var(--color-text);
+    font-weight: 600;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+    border: var(--rule) solid var(--color-text);
+    border-radius: var(--radius);
+  }
+  .header__phone:hover { background: var(--color-surface); }
+  .header__phone-text { display: none; }
+  .header__consult { display: none; }
+
+  /* burger sheet (details/summary: works without JS) */
+  .menu__toggle {
+    list-style: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    color: var(--color-text);
+    border-radius: var(--radius);
+  }
+  .menu__toggle::-webkit-details-marker { display: none; }
+  .menu__toggle:hover { background: var(--color-surface); }
+  .menu__toggle:focus-visible { outline: 3px solid var(--color-text); outline-offset: 2px; }
+  .menu :global(.menu__icon--close) { display: none; }
+  .menu[open] :global(.menu__icon--close) { display: block; }
+  .menu[open] :global(.menu__icon--open) { display: none; }
+  .menu__sheet {
+    position: fixed;
+    inset: var(--header-h) 0 0 0;
+    background: var(--color-dark);
+    color: var(--color-on-primary);
+    padding: var(--s-4) var(--gutter) var(--s-4);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--s-4);
+    overflow-y: auto;
+  }
+  .menu__list { list-style: none; margin: 0; padding: 0; }
+  .menu__link {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.375rem, 7.2vw, 2rem);
+    line-height: 1.1;
+    white-space: nowrap;
+    color: var(--color-on-primary);
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-primary-strong);
+  }
+  .menu__link:hover { color: var(--color-surface-2); }
+  .menu__link:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+  .menu__actions { display: grid; gap: var(--s-2); }
+
+  @media (min-width: 768px) {
+    .header__phone { border: 0; padding-inline: var(--s-1); }
+    .header__phone-text { display: inline; }
+    .header__consult { display: inline-flex; }
+  }
+  @media (min-width: 1200px) {
+    .header__logo :global(.header__logo-svg) { width: 56px; height: 56px; }
+    .header__nav { display: block; margin-left: var(--s-5); }
+    .menu { display: none; }
+    .header__actions { gap: var(--s-3); }
+  }
+  @media (max-width: 1279px) and (min-width: 1200px) {
+    .header__nav ul { gap: var(--s-3); }
+    .header__nav { margin-left: var(--s-3); }
+  }
+</style>

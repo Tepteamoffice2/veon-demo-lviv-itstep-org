@@ -1,0 +1,71 @@
+---
+import BlockHead from "./BlockHead.astro";
+import AgeScale from "./AgeScale.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { camps, phones, channels } from "../data/site";
+const pos = (a: number) => ((a - 6) / 12) * 100;
+---
+<section id="camps" class="block camps" aria-labelledby="camps-title">
+  <div class="container">
+    <BlockHead id="camps-title" title="IT-табори для дітей у Львові та за кордоном" age="6–17" shift={2}>
+      <p class="lead">Табір обирають за віком: кожна зміна — на тій самій шкалі від 6 до 17 років.</p>
+    </BlockHead>
+
+    <div class="camps__table">
+      <div class="camps__head" aria-hidden="true">
+        <span></span>
+        <AgeScale ticksOnly class="camps__ticks" />
+      </div>
+      <ul class="camps__list" data-grow>
+        {camps.map((c, i) => (
+          <li class="camp">
+            <div class="camp__place">
+              <h3 class="camp__name"><FutureLink note="Сторінка табору в розробці">{c.place}</FutureLink></h3>
+              <p class="camp__season">{c.season}</p>
+            </div>
+            <div class="camp__age">
+              <span class="camp__rail" aria-hidden="true">
+                <span class="scale__bar camp__bar" style={`--l:${pos(c.band.from)}%;--w:${pos(c.band.to) - pos(c.band.from)}%;--reveal-delay:${i * 50}ms`}></span>
+              </span>
+              <span class="camp__years num">{c.age}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="cta-row">
+      <p class="cta-row__note">Дати і вартість зміни — у приймальній комісії.</p>
+      <div class="cta-row__actions">
+        <a class="btn btn--accent btn--lg" href={phones.main.href}><Icon name="phone" size={22} /><span>Дізнатися дати</span></a>
+        <a class="tlink" href={channels.bot} rel="noopener"><Icon name="telegram" size={22} /><span>Запитати в Telegram</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .camps__table { margin-top: var(--s-6); }
+  .camps__head { margin-bottom: var(--s-2); }
+  .camps__head > span { display: none; }
+  .camps__head :global(.camps__ticks) { margin-right: calc(7rem + var(--s-2)); }
+  .camps__list { list-style: none; border-bottom: var(--rule) solid var(--color-text); }
+  .camp { display: grid; gap: var(--s-2); padding-block: var(--s-3); border-top: var(--rule) solid var(--color-text); }
+  .camp__place { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-1) var(--s-3); }
+  .camp__name { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2rem); }
+  .camp__name :global(.future-link) { color: var(--color-text); text-decoration-color: var(--color-surface-2); text-decoration-thickness: var(--rule); }
+  .camp__season { font-weight: 600; color: var(--color-text-muted); }
+  .camp__age { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s-2); }
+  .camp__rail { position: relative; display: block; height: 14px; background: var(--color-surface); }
+  .camp__bar { position: absolute; top: 0; bottom: 0; left: var(--l); width: var(--w); height: auto; background: var(--color-primary); }
+  .camp__years { font-weight: 600; min-width: 7rem; text-align: right; }
+  .camps :global(.cta-row) { margin-top: var(--s-5); }
+
+  @media (min-width: 1024px) {
+    .camps__table, .camps :global(.cta-row) { margin-left: calc((100% + var(--col-gap)) / 6); }
+    .camps__head, .camp { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); column-gap: calc(var(--col-gap) * 2); align-items: center; }
+    .camps__head > span { display: block; }
+    .camp__place { display: grid; gap: 4px; }
+  }
+</style>
